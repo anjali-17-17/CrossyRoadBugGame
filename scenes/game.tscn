@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://dfq2iqhuccltx"]
+
+[ext_resource type="Script" uid="uid://4vxvmd16aeo1" path="res://scenes/game.gd" id="1_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dghd7rii024ea" path="res://scenes/player.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://civeuwdoy4hav" path="res://scenes/scene_decor.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dsxecpckxxwv1" path="res://scenes/boxes.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://dxqhah6wqbajo" path="res://scenes/barrier.tscn" id="6_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://ci6cewhoy8k4u" path="res://scenes/rope.tscn" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://nuq42uictqeq" path="res://scenes/trees.tscn" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://b262ai8tqxe37" path="res://scenes/parked.tscn" id="9_0tnpc"]
+[ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="10_vtaks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgk3g"]
+size = Vector2(20, 327.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnu2h"]
+size = Vector2(455, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(444, 160)
+
+[node name="Game" type="Node2D" unique_id=713257101]
+y_sort_enabled = true
+script = ExtResource("1_lbhrr")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1585185239]
+z_index = -24
+texture = ExtResource("1_yqjtg")
+
+[node name="Borders" type="Node2D" parent="." unique_id=1905450386]
+
+[node name="Area2D" type="StaticBody2D" parent="Borders" unique_id=436707995]
+position = Vector2(-167, -269)
+scale = Vector2(2, 2)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Area2D" unique_id=463082980]
+position = Vector2(-22.5, 135.25)
+shape = SubResource("RectangleShape2D_vgk3g")
+
+[node name="Area2D3" type="StaticBody2D" parent="Borders" unique_id=1494059984]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Area2D3" unique_id=1413739179]
+position = Vector2(31, -330)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="Area2D2" type="StaticBody2D" parent="Borders" unique_id=1195410339]
+position = Vector2(-501, -807)
+scale = Vector2(4, 4)
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Area2D2" unique_id=267308206]
+position = Vector2(183.25, 121.25)
+shape = SubResource("RectangleShape2D_vgk3g")
+
+[node name="Area2D4" type="StaticBody2D" parent="Borders" unique_id=985022745]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Area2D4" unique_id=967215327]
+position = Vector2(15, 330)
+shape = SubResource("RectangleShape2D_lnu2h")
+
+[node name="finishArea2D" type="Area2D" parent="." unique_id=1482774601]
+light_mask = 2
+visibility_layer = 0
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="finishArea2D" unique_id=1423098071]
+position = Vector2(15, -238)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Timer" type="Node2D" parent="." unique_id=1334112183]
+
+[node name="CarTimer" type="Timer" parent="Timer" unique_id=1133305887]
+wait_time = 0.15
+autostart = true
+
+[node name="Objects" type="Node2D" parent="." unique_id=617717426]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" unique_id=1340865860 instance=ExtResource("2_lnu2h")]
+position = Vector2(-77, 194)
+
+[node name="SceneDecor" parent="Objects" unique_id=1370177861 instance=ExtResource("3_lnu2h")]
+z_index = 1
+position = Vector2(-167, -269)
+
+[node name="boxes" parent="Objects" unique_id=464290698 instance=ExtResource("5_iywne")]
+position = Vector2(-198, 293)
+
+[node name="boxes2" parent="Objects" unique_id=940738952 instance=ExtResource("5_iywne")]
+position = Vector2(-195, 45)
+scale = Vector2(0.5, 0.5)
+
+[node name="boxes2" parent="Objects/boxes2" unique_id=1207680305 instance=ExtResource("5_iywne")]
+position = Vector2(124, -568)
+scale = Vector2(0.5, 0.5)
+
+[node name="barrier" parent="Objects" unique_id=1532258701 instance=ExtResource("6_u5sy4")]
+position = Vector2(-126, 44)
+
+[node name="barrier2" parent="Objects" unique_id=506848683 instance=ExtResource("6_u5sy4")]
+position = Vector2(-107, 44)
+
+[node name="barrier3" parent="Objects" unique_id=740255024 instance=ExtResource("6_u5sy4")]
+position = Vector2(-88, 44)
+
+[node name="barrier4" parent="Objects" unique_id=602447518 instance=ExtResource("6_u5sy4")]
+position = Vector2(-69, 44)
+
+[node name="barrier5" parent="Objects" unique_id=1663756877 instance=ExtResource("6_u5sy4")]
+position = Vector2(141, 41)
+
+[node name="barrier7" parent="Objects" unique_id=501938265 instance=ExtResource("6_u5sy4")]
+position = Vector2(176, -138)
+
+[node name="barrier6" parent="Objects" unique_id=1069056909 instance=ExtResource("6_u5sy4")]
+position = Vector2(170, 42)
+
+[node name="barrier8" parent="Objects" unique_id=1798889367 instance=ExtResource("6_u5sy4")]
+position = Vector2(-181, -139)
+
+[node name="barrier9" parent="Objects" unique_id=1961337178 instance=ExtResource("6_u5sy4")]
+position = Vector2(-168, -135)
+
+[node name="rope" parent="Objects" unique_id=854247041 instance=ExtResource("7_gee14")]
+position = Vector2(-124, -147)
+
+[node name="rope" parent="Objects/rope" unique_id=1990442431 instance=ExtResource("7_gee14")]
+position = Vector2(291, -60)
+
+[node name="rope" parent="Objects/rope/rope" unique_id=1153116984 instance=ExtResource("7_gee14")]
+position = Vector2(-84, 217)
+
+[node name="rope" parent="Objects/rope/rope/rope" unique_id=1425035714 instance=ExtResource("7_gee14")]
+position = Vector2(-184, 252)
+
+[node name="trees" parent="Objects" unique_id=144494886 instance=ExtResource("8_gee14")]
+position = Vector2(72, 231)
+scale = Vector2(2.5, 2.5)
+
+[node name="trees" parent="Objects/trees" unique_id=1761124497 instance=ExtResource("8_gee14")]
+position = Vector2(33.999996, 33.6)
+
+[node name="parked" parent="Objects" unique_id=1579611726 instance=ExtResource("9_0tnpc")]
+position = Vector2(-174, -164)
+scale = Vector2(1.5, 1.5)
+
+[node name="parked" parent="Objects/parked" unique_id=72859641 instance=ExtResource("9_0tnpc")]
+position = Vector2(216.66666, 5.9999995)
+
+[node name="parked2" parent="Objects" unique_id=1295408053 instance=ExtResource("9_0tnpc")]
+position = Vector2(148, 79)
+scale = Vector2(1.5, 1.5)
+
+[node name="CarStartPos" type="Node2D" parent="." unique_id=1361185467]
+
+[node name="Marker2D" type="Marker2D" parent="CarStartPos" unique_id=249850734]
+position = Vector2(190, 163)
+
+[node name="Marker2D4" type="Marker2D" parent="CarStartPos" unique_id=1643630721]
+position = Vector2(-185, 112)
+
+[node name="Marker2D3" type="Marker2D" parent="CarStartPos" unique_id=113341646]
+position = Vector2(190, 90)
+
+[node name="Marker2D5" type="Marker2D" parent="CarStartPos" unique_id=1261302413]
+position = Vector2(-189, 3)
+
+[node name="Marker2D2" type="Marker2D" parent="CarStartPos" unique_id=407994745]
+position = Vector2(-187, 143)
+
+[node name="Marker2D6" type="Marker2D" parent="CarStartPos" unique_id=841559413]
+position = Vector2(192, -25)
+
+[node name="Marker2D7" type="Marker2D" parent="CarStartPos" unique_id=1617301373]
+position = Vector2(190, -53)
+
+[node name="Marker2D8" type="Marker2D" parent="CarStartPos" unique_id=342852457]
+position = Vector2(-190, -93)
+
+[node name="Marker2D9" type="Marker2D" parent="CarStartPos" unique_id=1766711048]
+position = Vector2(-190, -116)
+
+[node name="trees" parent="." unique_id=956892793 instance=ExtResource("8_gee14")]
+position = Vector2(82.000015, 49.000004)
+scale = Vector2(2.5, 2.5)
+
+[node name="trees" parent="trees" unique_id=1670766542 instance=ExtResource("8_gee14")]
+position = Vector2(-5.9604645e-06, -113.600006)
+
+[node name="trees2" parent="." unique_id=1247238580 instance=ExtResource("8_gee14")]
+position = Vector2(46, -313)
+scale = Vector2(2.5, 2.5)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1753390401]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1310134334]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.5
+offset_top = 32.0
+offset_right = 38.5
+offset_bottom = 55.0
+grow_horizontal = 2
+theme_override_colors/font_shadow_color = Color(0.18437499, 0.18437499, 0.18437499, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_vtaks")
+theme_override_font_sizes/font_size = 24
+text = "Time elapsed: 0"
+horizontal_alignment = 1
+
+[node name="ScoreTimer" type="Timer" parent="CanvasLayer" unique_id=1476480323]
+autostart = true
+
+[connection signal="body_entered" from="finishArea2D" to="." method="_on_finish_area_2d_body_entered"]
+[connection signal="timeout" from="Timer/CarTimer" to="." method="_on_car_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/ScoreTimer" to="." method="_on_score_timer_timeout"]

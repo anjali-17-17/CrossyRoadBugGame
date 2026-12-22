@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bq44mv0pn3ep2"]
+
+[ext_resource type="FontFile" uid="uid://dr201ov4c76pb" path="res://fonts/Crackman.otf" id="1_brbbq"]
+[ext_resource type="Script" uid="uid://b7ytu68u08vc1" path="res://scenes/title.gd" id="1_iyajp"]
+[ext_resource type="Texture2D" uid="uid://bkgrir378horu" path="res://graphics/player/player_simple.png" id="2_8n18e"]
+[ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="3_tjwpk"]
+
+[node name="Title" type="Control" unique_id=775250116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iyajp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=225560614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.23783554, 0.375, 0.2992235, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1993516201]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.243
+anchor_right = 0.5
+anchor_bottom = 0.7
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_brbbq")
+theme_override_font_sizes/font_size = 140
+text = "Buggy Road"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1978299758]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.803
+anchor_right = 0.5
+anchor_bottom = 0.803
+offset_left = -72.5
+offset_top = -82.5
+offset_right = 72.5
+offset_bottom = 82.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_8n18e")
+
+[node name="Label2" type="Label" parent="." unique_id=2112399437]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.5
+offset_top = -8.5
+offset_right = 86.5
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_tjwpk")
+theme_override_font_sizes/font_size = 32
+text = "High Score: 100"
+horizontal_alignment = 1

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ci6cewhoy8k4u"]
+
+[ext_resource type="Texture2D" uid="uid://b3jchn0artiyt" path="res://graphics/objects/line.png" id="1_icxtj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghbyf"]
+size = Vector2(53, 4)
+
+[node name="rope" type="StaticBody2D" unique_id=854247041]
+collision_mask = 0
+
+[node name="Line" type="Sprite2D" parent="." unique_id=778265294]
+position = Vector2(-2, 3)
+texture = ExtResource("1_icxtj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2052159235]
+position = Vector2(-2, 5)
+shape = SubResource("RectangleShape2D_ghbyf")
